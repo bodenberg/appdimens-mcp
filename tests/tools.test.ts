@@ -185,6 +185,11 @@ test('compare_tablet_override tells a leftover from a decision', async () => {
   expect(data.sizes[1].name).toBe('title');
 });
 
+test('a name with bars and backslashes stays in its table cell', async () => {
+  const { text } = await call('compare_tablet_override', { sizes: [{ name: 'a\\|b', phone: 16, tablet: 24 }], phone_screen: { width: 360, height: 800 }, tablet_screen: { width: 600, height: 960 } });
+  expect(text).toContain(String.raw`| a\\\|b |`);
+});
+
 test('convert_physical_units and fit_size', async () => {
   const { data } = await call('convert_physical_units', { values: [25.4], unit: 'mm', ppi: 320 });
   expect(data.lengths[0].inch).toBeCloseTo(1, 5);
