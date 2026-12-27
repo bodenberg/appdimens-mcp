@@ -2,10 +2,10 @@
 
 Every example on this page does the **same thing**: 16 of spacing, a 48-tall box and 16-size text. AppDimens then makes them look right on phones, tablets, foldables and TVs — automatically.
 
-> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet.
+> **Versions:** every library is **3.2.0**, except Web (**3.2.1**) and .NET (**3.6.1**). All of them are in production. PHP, Rust and HarmonyOS (**3.3.0**) are new and not on Packagist, crates.io and ohpm yet. Go is new and has no released version yet.
 > **Not sure which strategy to use?** Start with `sdp` / `ssp`. If your app also runs on tablets or TVs, try the `auto` versions (`asdp` / `assp`). See the [Guide](GUIDE.md).
 
-**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
+**Jump to:** [Android Compose](#android--jetpack-compose-appdimens-dynamic) · [Android Views](#android--kotlin--java-views-appdimens-dynamic) · [Android XML](#android--xml-appdimens-sdps--appdimens-ssps) · [KMP](#kotlin-multiplatform-appdimens-kmp) · [iOS](#apple--ios--macos-appdimens-ios) · [Flutter](#flutter-appdimens-flutter) · [React Native](#react-native-appdimens-react-native) · [Web](#web-appdimens-web--npm-webdimens) · [.NET](#net-appdimens-net-binding) · [PHP](#php-appdimens-php) · [Rust](#rust-appdimens-rust) · [HarmonyOS](#harmonyos-appdimens-harmonyos) · [Go](#go-appdimens-go) · [Games](#games-appdimens-games) · [Comparison](#the-same-token-on-every-platform)
 
 ---
 
@@ -427,9 +427,9 @@ Python 3.7+ — Tkinter, PySide/PyQt, Kivy, pygame, pyglet, wx, Dear PyGui, Pand
 
 ```python
 import appdimens as ad
-from appdimens.integrations import bind_tk
-scope = ad.Dimens(); bind_tk(root, scope)
-label.configure(padx=round(scope.sdpPx(16)), font=("Helvetica", -round(scope.asspPx(18))))
+from appdimens.integrations import follow
+follow(root)              # the window of Tk, Qt, wx, Kivy, pyglet, Panda3D…: size, monitor and scale
+label.configure(padx=round(ad.sdpPx(16)), font=("Helvetica", -round(ad.asspPx(18))))
 
 # Blender add-on API
 from appdimens_blender import region_dimens, render_dimens
@@ -467,7 +467,8 @@ WordPress: install the plugin and add the class `p:16sdp` to a block.
 
 ## Rust (`appdimens-rust`)
 
-Rust 1.82+ — egui, iced, Slint, Bevy, winit and microcontrollers. You give the size of the window and get numbers back.
+Rust 1.82+ — egui, iced, Slint, Bevy, winit and microcontrollers. In egui, iced, Bevy and winit the sizes
+[follow the window by themselves](https://github.com/bodenberg/appdimens-rust/blob/main/docs/INTEGRATIONS.md). Anywhere else you give the size:
 
 ```rust
 use appdimens::{token, Dimens, Metrics};
@@ -506,6 +507,25 @@ Column() {
 
 ---
 
+## Go (`appdimens-go`)
+
+Go 1.22+. In Fyne, Gio and Ebitengine the sizes [follow the window by themselves](https://github.com/bodenberg/appdimens-go#follow-the-window). In any other toolkit you give the size of the window:
+
+```go
+d := appdimens.New(appdimens.Metrics{Width: 411, Height: 914, Density: 2.625})
+d.Sdp(16)   // 21.92
+d.SspPx(14) // text, in physical pixels
+d.Resolve(200, appdimens.MustToken("hdpaLw")) // flags and inverters
+
+m := d.Metrics() // the window changed
+m.Width, m.Height = 914, 411
+d.Update(m)
+```
+
+📘 [README](https://github.com/bodenberg/appdimens-go/blob/main/README.md) · [Integrations](https://github.com/bodenberg/appdimens-go/blob/main/docs/INTEGRATIONS.md) · [Example application](https://github.com/bodenberg/appdimens-go/tree/main/examples/gallery)
+
+---
+
 ## Games (`appdimens-games`)
 
 Every game platform, engine and graphics API — Unity, Unreal Engine 5, Godot 4, custom C/C++ and .NET engines, Android;
@@ -539,6 +559,7 @@ AppDimensGames.configure_3d_scaling(get_viewport(), AppDimensGames.Upscaler.FSR2
 ```c
 adg_surface s; adg_surface_default(&s, w, h); ad_metrics m; adg_metrics_from_surface(&m, &s);
 float bar = adg_ref_px(&m, AD_AUTO, 320);
+// With GLFW, SDL 2/3 or raylib, appdimens/window.h reads the window for you, once per frame.
 adg_viewport vp = adg_viewport_compute(ADG_VIEW_INTEGER, w, h, 320, 180);      // pixel art
 adg_viewport_f vk = adg_native_viewport(&vp, 1);                               // VkViewport (Y flipped)
 adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w, h);
@@ -549,6 +570,7 @@ adg_render_size r = adg_upscale_render_size(ADG_UPSCALER_FSR3, ADG_Q_QUALITY, w,
 ```kotlin
 implementation(platform("io.github.bodenberg:appdimens-games-bom:3.3.0"))
 implementation("io.github.bodenberg:appdimens-games")
+GameScreen.follow(activity)   // once, in onCreate: rotation, split screen, folding and resizing
 val hud = 48.sdp(context); val locked = 48.sdpi(context); val text = 16.ssp(context)
 ```
 

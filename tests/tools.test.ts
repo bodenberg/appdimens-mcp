@@ -125,7 +125,7 @@ describe('convert_design_sizes', () => {
     expect(code).toEqual({
       'android-compose': '11.65.asdp', 'android-views': '11.65.asdp(context)', 'android-xml': '@dimen/_12sdp', kmp: '11.65.asdp', apple: '11.65.asdp', flutter: '11.65.asdp',
       'react-native': 'asdp(11.65)', web: 'calc(11.65 * var(--asdp))', dotnet: '11.65.ASdp()', qt: 'AppDimens.asdp(11.65)', gtk: '"11.65asdp"', lvgl: 'lv_ad_asdp(12)',
-      roku: 'ad.asdp(11.65)', python: 'ad.asdp(11.65)', php: '$d->asdp(11.65)', rust: 'd.asdp(11.65)', harmonyos: 'asdp(11.65)',
+      roku: 'ad.asdp(11.65)', python: 'ad.asdp(11.65)', php: '$d->asdp(11.65)', rust: 'd.asdp(11.65)', go: 'd.Asdp(11.65)', harmonyos: 'asdp(11.65)',
     });
   });
 
@@ -139,6 +139,9 @@ describe('convert_design_sizes', () => {
     expect((await call('convert_design_sizes', { values: [206], base_screen: PHONE, strategy: 'window_percent', axis: 'w', platform: 'web' })).data.sizes[0]).toMatchObject({ write: 50, size: '50spaceW', code: 'spaceW(50)' });
     expect((await call('convert_design_sizes', { values: [48], base_screen: PHONE, pixels_per_unit: 3 })).data.sizes[0].write).toBe(11.65);
     expect((await call('convert_design_sizes', { values: [16], base_screen: PHONE, formula: 'base * 2', platform: 'rust' })).data).toMatchObject({ strategy: 'custom:formula', sizes: [{ write: 8, code: 'd.cdp(8.0, &formula)' }] });
+    expect((await call('convert_design_sizes', { values: [16], base_screen: PHONE, formula: 'base * 2', platform: 'go' })).data.sizes[0].code).toBe('d.Cdp(8, formula)');
+    expect((await call('convert_design_sizes', { values: [16], base_screen: PHONE, custom_strategies: '{"version":1,"strategies":[{"id":"default","multiplier":2}]}', strategy: 'custom:default', platform: 'go' })).data.sizes[0].code).toBe('d.Cdp(5.83, defaultStrategy)');
+    expect((await call('convert_design_sizes', { values: [16], base_screen: PHONE, strategy: 'scaled', aspect_ratio: true, platform: 'go' })).data.sizes[0].code).toMatch(/^d\.Resolve\([\d.]+, appdimens\.MustToken\("sdpa"\)\)$/);
   });
 
   test('refuses what would be wrong', async () => {
@@ -162,7 +165,7 @@ describe('convert_design_tokens', () => {
       const { data, text } = await call('convert_design_tokens', { content, platform, base_screen: PHONE });
       expect(data.tokens, platform).toHaveLength(4);
       expect(data.problems, platform).toEqual([]);
-      if (['php', 'rust', 'harmonyos'].includes(platform)) expect(data.theme).toBeNull();
+      if (['php', 'rust', 'go', 'harmonyos'].includes(platform)) expect(data.theme).toBeNull();
       else expect(data.theme.text, platform).toMatch(/hairline/i);
       expect(text).toMatch(/hairline/i);
     }

@@ -61,7 +61,7 @@ Peça com as suas palavras:
 |---|---|
 | `describe_appdimens` | estratégias, nomes, telas, plataformas e estratégias personalizadas prontas |
 | `calculate_sizes` | qualquer tamanho (`16sdp`, `14assp`, `50spaceW`, `16cdp-brand`) em quaisquer telas |
-| `convert_design_sizes` | tamanhos desenhados para os números e o código de 17 plataformas |
+| `convert_design_sizes` | tamanhos desenhados para os números e o código de 18 plataformas |
 | `convert_design_tokens` | arquivos de tokens (W3C/DTCG, Tokens Studio, Style Dictionary, Figma, CSS) para um arquivo de tema |
 | `compare_tablet_override` | quais tamanhos separados para tablet o AppDimens torna desnecessários |
 | `convert_physical_units` | mm, cm, polegadas, dp, sp e pixels, e o raio de um círculo |

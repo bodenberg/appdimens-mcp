@@ -94,7 +94,7 @@ const parseJson = (content: string): unknown => {
 // ── What agents read first ──────────────────────────────────────────────────────────────────────────────────────────
 
 export const INSTRUCTIONS = [
-  'AppDimens makes sizes follow the screen: `16.sdp` is 16 on a 300-unit wide window and grows with it. The same names and numbers exist for Android, Apple, Flutter, React Native, web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, HarmonyOS and games.',
+  'AppDimens makes sizes follow the screen: `16.sdp` is 16 on a 300-unit wide window and grows with it. The same names and numbers exist for Android, Apple, Flutter, React Native, web, .NET, Qt, GTK, LVGL, Roku, Python, PHP, Rust, Go, HarmonyOS and games.',
   'To turn a design into code: 1) find the base screen, the frame the design was drawn on, in logical units, and ask the user if it is unclear; 2) convert_design_sizes (or convert_design_tokens for a token file) gives the numbers to write; 3) read_doc with the skill of the platform (skill/appdimens-android, skill/appdimens-web…) before writing code; 4) check_code on what was written; 5) calculate_sizes to see it on other screens.',
   'Never copy a drawn size into the code as it is, and never work the numbers out by hand: these tools use the same formulas as the libraries.',
   'Fixed on purpose: hairlines, borders and elevation. describe_appdimens explains strategies, names, screens and platforms.',

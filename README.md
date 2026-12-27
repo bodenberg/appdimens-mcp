@@ -61,7 +61,7 @@ Ask in your own words:
 |---|---|
 | `describe_appdimens` | strategies, names, screens, platforms and ready-made custom strategies |
 | `calculate_sizes` | any size (`16sdp`, `14assp`, `50spaceW`, `16cdp-brand`) on any screens |
-| `convert_design_sizes` | drawn sizes to the numbers and the code of 17 platforms |
+| `convert_design_sizes` | drawn sizes to the numbers and the code of 18 platforms |
 | `convert_design_tokens` | token files (W3C/DTCG, Tokens Studio, Style Dictionary, Figma, CSS) to a theme file |
 | `compare_tablet_override` | which separate tablet sizes AppDimens makes unnecessary |
 | `convert_physical_units` | mm, cm, inches, dp, sp and pixels, and the radius of a circle |
