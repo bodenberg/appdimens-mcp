@@ -39,6 +39,7 @@ export const PLATFORMS: readonly Platform[] = [
   p('python', 'Python: Tkinter, Qt, Kivy, pygame, Blender', 'appdimens-py', 'pip install appdimens', 'appdimens-python', 'ad.sdp(16)', 'appdimens'),
   p('php', 'PHP: Laravel, Symfony, WordPress', 'appdimens-php', 'from the repository (not on Packagist yet)', 'appdimens-any-platform', '$d->sdp(16)'),
   p('rust', 'Rust: egui, iced, Slint, Bevy', 'appdimens-rust', 'from the repository (not on crates.io yet)', 'appdimens-any-platform', 'd.sdp(16.0)', 'appdimens'),
+  p('go', 'Go: Fyne, Gio, Ebitengine, servers', 'appdimens-go', 'go get github.com/bodenberg/appdimens-go@main', 'appdimens-any-platform', 'd.Sdp(16)'),
   p('harmonyos', 'HarmonyOS, ArkTS and ArkUI', 'appdimens-harmonyos', 'from the repository (not on ohpm yet)', 'appdimens-any-platform', 'sdp(16)', 'appdimens'),
   p('games', 'Games: Unity, Unreal, Godot, C and C++, .NET, Android', 'appdimens-games', 'Unity UPM · UE5 plugin · Godot addon', 'appdimens-games', 'AppDimens.sdp(16)'),
 ];
@@ -47,16 +48,25 @@ export const PLATFORMS: readonly Platform[] = [
 export const CODE_PLATFORMS = PLATFORMS.map((x) => x.id).filter((id) => id !== 'games') as [string, ...string[]];
 
 const quote = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+/** Words of Rust and Go that cannot name a variable, and `d`, which holds the sizes. */
+const RESERVED = new Set(('d abstract as async await become box break case chan const continue crate default defer do dyn else enum extern fallthrough false final fn for func gen go goto if impl '
+  + 'import in interface let loop macro map match mod move mut override package priv pub range ref return select self static struct super switch trait true try type typeof unsafe unsized use var virtual where while yield').split(' '));
 /** A strategy held in a variable, named after its id. */
 const variable = (id: string) => {
   const words = id.normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^A-Za-z\d]+/).filter(Boolean);
-  return words.length ? words.map((w, i) => (i ? w[0]!.toUpperCase() + w.slice(1) : w[0]!.toLowerCase() + w.slice(1))).join('') : 'strategy';
+  const name = words.map((w, i) => (i ? w[0]!.toUpperCase() + w.slice(1) : w[0]!.toLowerCase() + w.slice(1))).join('');
+  return RESERVED.has(name) ? `${name}Strategy` : name || 'strategy';
 };
 
 /** Libraries the design plugin has no writer for. */
 const EXTRA: Record<string, (n: string, unit: string, id: string | null) => string> = {
   php: (n, unit, id) => `$d->${unit}(${n}${id === null ? '' : `, ${quote(id)}`})`,
   harmonyos: (n, unit, id) => `${unit}(${n}${id === null ? '' : `, ${quote(id)}`})`,
+  go: (n, unit, id) => {
+    const method = unit[0]!.toUpperCase() + unit.slice(1);
+    // As in Rust, flags only exist in tokens.
+    return id !== null ? `d.${method}(${n}, ${variable(id)})` : unit.endsWith('a') ? `d.Resolve(${n}, appdimens.MustToken("${unit}"))` : `d.${method}(${n})`;
+  },
   rust: (n, unit, id) => {
     const f = n.includes('.') ? n : `${n}.0`;
     // Flags are not methods there, only tokens.
