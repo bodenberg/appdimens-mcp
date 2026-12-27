@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 export const PINS = {
   appdimens: '620b3b2184d352c8dd5605e736c00bce71c00912',
-  'appdimens-web': '928c9aacdf98209e06a0e3fe4b0242df091f5b2a',
-  'appdimens-skills': 'b982ea5e5b224d6f003f74a571b30b597eb6095d',
-  'appdimens-plugin': '851138019fca87cac0a24e76f087e548043b8cb6',
+  'appdimens-web': '89a0f390838fef83a43ccf5e14ed597bd9e8d665',
+  'appdimens-skills': 'd92bd8a683a13959e8962d0535bf491468daf2fa',
+  'appdimens-plugin': '8a41eb156a2505e6cf394734b14d4ef25722b77c',
 };
 
 /** Downloads one pinned commit into .cache and returns its folder. */
