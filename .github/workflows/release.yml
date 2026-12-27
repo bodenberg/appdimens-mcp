@@ -50,7 +50,7 @@ jobs:
             echo "::notice::appdimens-mcp@${VERSION} is already on npm"; exit 0
           fi
           npm publish --access public
-      - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
       - name: Publish to the MCP Registry
         run: |
           BASE="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
