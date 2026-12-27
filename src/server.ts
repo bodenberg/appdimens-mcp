@@ -48,7 +48,7 @@ const READS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true
 // ── Writing results ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 const n4 = (n: number | null | undefined) => (n === null || n === undefined ? 'not a finite number' : String(Math.round(n * 1e4) / 1e4 || 0));
-const cell = (v: unknown) => String(v ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
+const cell = (v: unknown) => String(v ?? '').replace(/[\\|]/g, '\\$&').replace(/\s*\n\s*/g, ' ');
 const table = (head: string[], rows: unknown[][]) => [head, head.map(() => '---'), ...rows].map((r) => `| ${r.map(cell).join(' | ')} |`).join('\n');
 const sizeOf = (s: { width: number; height: number }) => `${s.width}×${s.height}`;
 /** Names shown once, with the size when the name does not say it. */
