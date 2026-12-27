@@ -1,0 +1,73 @@
+{
+  "name": "appdimens-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for AppDimens: any compatible agent can discover and run its size calculations, design conversions, code checks and guides.",
+  "mcpName": "io.github.bodenberg/appdimens-mcp",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "appdimens",
+    "responsive",
+    "sdp",
+    "ssp",
+    "design-tokens",
+    "design-to-code",
+    "android",
+    "ios",
+    "flutter",
+    "react-native",
+    "web"
+  ],
+  "homepage": "https://github.com/bodenberg/appdimens-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bodenberg/appdimens-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bodenberg/appdimens-mcp/issues"
+  },
+  "author": "Jean Bodenberg (https://github.com/bodenberg)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "appdimens-mcp": "dist/main.mjs"
+  },
+  "files": [
+    "dist/",
+    "vendor/appdimens/",
+    "vendor/appdimens-skills/",
+    "README.md",
+    "README.pt-BR.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-vendor.mjs",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && vitest run",
+    "check": "npm run typecheck && npm test",
+    "conformance": "npm run build && node scripts/conformance.mjs",
+    "bundle": "npm run build && node scripts/bundle.mjs",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.3",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
