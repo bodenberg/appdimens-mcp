@@ -20,7 +20,7 @@ beforeAll(async () => {
   writeFileSync(join(project, 'home.fig'), '');
   writeFileSync(join(project, 'package.json'), '{"dependencies":{"webdimens":"3.2.1"}}');
   writeFileSync(join(project, 'src', 'home.css'), 'a { padding: 16px }\nb { padding: 16sdp }');
-  symlinkSync(join(dir, 'app-secret'), join(project, 'src', 'link'), 'dir');
+  symlinkSync(join(dir, 'app-secret'), join(project, 'src', 'link'), 'junction');
   client = await connect(['--root', project]);
 });
 afterAll(async () => {

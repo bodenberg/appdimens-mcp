@@ -62,7 +62,8 @@ describe('over HTTP', () => {
     const other = await start();
     const code = new Promise((done) => other.process.once('exit', done));
     other.process.kill('SIGTERM');
-    expect(await code).toBe(0);
+    // Windows has no such signal: there it just ends.
+    expect(await code).toBe(process.platform === 'win32' ? null : 0);
   });
 });
 
