@@ -36,7 +36,7 @@ export const PLATFORMS: readonly Platform[] = [
   p('gtk', 'GTK, and portable C99', 'appdimens-gtk', 'pkg-config `appdimens-gtk4`', 'appdimens-gtk', '"16sdp"'),
   p('lvgl', 'LVGL, microcontrollers and embedded Linux', 'appdimens-lvgl', 'ESP-IDF · PlatformIO · Arduino · Zephyr · CMake', 'appdimens-lvgl', 'lv_ad_sdp(16)'),
   p('roku', 'Roku, BrightScript and SceneGraph', 'appdimens-roku', 'copy `source/AppDimens*.brs`', 'appdimens-roku', 'ad.sdp(16)'),
-  p('python', 'Python: Tkinter, Qt, Kivy, pygame, Blender', 'appdimens-py', 'pip install appdimens', 'appdimens-python', 'ad.sdp(16)', 'appdimens'),
+  p('python', 'Python: Tkinter, Qt, Kivy, pygame, Blender', 'appdimens-py', 'pip install git+https://github.com/bodenberg/appdimens-py', 'appdimens-python', 'ad.sdp(16)', 'appdimens'),
   p('php', 'PHP: Laravel, Symfony, WordPress', 'appdimens-php', 'from the repository (not on Packagist yet)', 'appdimens-any-platform', '$d->sdp(16)'),
   p('rust', 'Rust: egui, iced, Slint, Bevy', 'appdimens-rust', 'from the repository (not on crates.io yet)', 'appdimens-any-platform', 'd.sdp(16.0)', 'appdimens'),
   p('go', 'Go: Fyne, Gio, Ebitengine, servers', 'appdimens-go', 'go get github.com/bodenberg/appdimens-go@main', 'appdimens-any-platform', 'd.Sdp(16)'),
