@@ -10,8 +10,6 @@ The numbers come from the same source files as the libraries. The server passes 
 
 It needs Node.js 20 or newer.
 
-> **Not on npm yet.** Until the first release, use [From the source](#from-the-source). The `npx` lines below work after it.
-
 **Claude Code**
 
 ```bash
