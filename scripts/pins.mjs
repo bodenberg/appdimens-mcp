@@ -5,10 +5,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const PINS = {
-  appdimens: 'd9f60eae5c75238b6b875f8b7c16d7389ac18e20',
+  appdimens: 'cfada36a17661fb4494985d02dc7b5bf0f02cb22',
   'appdimens-web': 'bfa79f43668a152e43d7d4ece429dda4e9e435cc',
-  'appdimens-skills': '556ef1b43ed81429c45cca81212321d2ae8621d5',
-  'appdimens-plugin': '8a41eb156a2505e6cf394734b14d4ef25722b77c',
+  'appdimens-skills': 'c61b1ae789155c703056099fa0d279b917d37d82',
+  'appdimens-plugin': '85973706552c526ecc0ab5d1bbefb8f70a99adfc',
 };
 
 /** Downloads one pinned commit into .cache and returns its folder. */
