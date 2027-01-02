@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const PINS = {
-  appdimens: 'cfada36a17661fb4494985d02dc7b5bf0f02cb22',
+  appdimens: '3eadf4cece058585e9f6378c63aafc81e442c21e',
   'appdimens-web': 'bfa79f43668a152e43d7d4ece429dda4e9e435cc',
   'appdimens-skills': 'c61b1ae789155c703056099fa0d279b917d37d82',
   'appdimens-plugin': '85973706552c526ecc0ab5d1bbefb8f70a99adfc',
