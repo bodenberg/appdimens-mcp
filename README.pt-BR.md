@@ -10,8 +10,6 @@ Os números vêm dos mesmos arquivos-fonte das bibliotecas. O servidor passa nos
 
 Precisa do Node.js 20 ou mais novo.
 
-> **Ainda não está no npm.** Até a primeira versão ser publicada, use [Pelo código-fonte](#pelo-código-fonte). As linhas com `npx` abaixo funcionam depois disso.
-
 **Claude Code**
 
 ```bash

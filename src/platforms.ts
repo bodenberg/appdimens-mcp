@@ -25,7 +25,7 @@ const p = (id: string, label: string, repo: string, install: string, skill: stri
 export const PLATFORMS: readonly Platform[] = [
   p('android-compose', 'Android, Jetpack Compose', 'appdimens-dynamic', 'implementation("io.github.bodenberg:appdimens-dynamic")', 'appdimens-android', '16.sdp'),
   p('android-views', 'Android, Views in Kotlin or Java', 'appdimens-dynamic', 'implementation("io.github.bodenberg:appdimens-dynamic")', 'appdimens-android', '16.sdp(context)'),
-  p('android-xml', 'Android, XML layouts', 'appdimens-sdps', 'implementation("io.github.bodenberg:appdimens-sdps:3.2.0")', 'appdimens-android-xml', '@dimen/_16sdp', 'appdimens-sdps and appdimens-ssps (text)'),
+  p('android-xml', 'Android, XML layouts', 'appdimens-sdps', 'implementation("io.github.bodenberg:appdimens-sdps:3.3.0")', 'appdimens-android-xml', '@dimen/_16sdp', 'appdimens-sdps and appdimens-ssps (text)'),
   p('kmp', 'Kotlin and Compose Multiplatform', 'appdimens-kmp', 'implementation("io.github.bodenberg:appdimens-kmp")', 'appdimens-kmp', '16.sdp'),
   p('apple', 'Apple systems, SwiftUI, UIKit, AppKit', 'appdimens-ios', 'https://github.com/bodenberg/appdimens-ios', 'appdimens-apple', '16.sdp'),
   p('flutter', 'Flutter', 'appdimens-flutter', 'flutter pub add appdimens_flutter', 'appdimens-flutter', '16.sdp', 'appdimens_flutter'),
@@ -36,11 +36,11 @@ export const PLATFORMS: readonly Platform[] = [
   p('gtk', 'GTK, and portable C99', 'appdimens-gtk', 'pkg-config `appdimens-gtk4`', 'appdimens-gtk', '"16sdp"'),
   p('lvgl', 'LVGL, microcontrollers and embedded Linux', 'appdimens-lvgl', 'ESP-IDF · PlatformIO · Arduino · Zephyr · CMake', 'appdimens-lvgl', 'lv_ad_sdp(16)'),
   p('roku', 'Roku, BrightScript and SceneGraph', 'appdimens-roku', 'copy `source/AppDimens*.brs`', 'appdimens-roku', 'ad.sdp(16)'),
-  p('python', 'Python: Tkinter, Qt, Kivy, pygame, Blender', 'appdimens-py', 'pip install git+https://github.com/bodenberg/appdimens-py', 'appdimens-python', 'ad.sdp(16)', 'appdimens'),
-  p('php', 'PHP: Laravel, Symfony, WordPress', 'appdimens-php', 'from the repository (not on Packagist yet)', 'appdimens-any-platform', '$d->sdp(16)'),
-  p('rust', 'Rust: egui, iced, Slint, Bevy', 'appdimens-rust', 'from the repository (not on crates.io yet)', 'appdimens-any-platform', 'd.sdp(16.0)', 'appdimens'),
-  p('go', 'Go: Fyne, Gio, Ebitengine, servers', 'appdimens-go', 'go get github.com/bodenberg/appdimens-go@main', 'appdimens-any-platform', 'd.Sdp(16)'),
-  p('harmonyos', 'HarmonyOS, ArkTS and ArkUI', 'appdimens-harmonyos', 'from the repository (not on ohpm yet)', 'appdimens-any-platform', 'sdp(16)', 'appdimens'),
+  p('python', 'Python: Tkinter, Qt, Kivy, pygame, Blender', 'appdimens-py', 'pip install appdimens', 'appdimens-python', 'ad.sdp(16)', 'appdimens'),
+  p('php', 'PHP: Laravel, Symfony, WordPress', 'appdimens-php', 'composer require bodenberg/appdimens', 'appdimens-any-platform', '$d->sdp(16)'),
+  p('rust', 'Rust: egui, iced, Slint, Bevy', 'appdimens-rust', 'cargo add appdimens', 'appdimens-any-platform', 'd.sdp(16.0)', 'appdimens'),
+  p('go', 'Go: Fyne, Gio, Ebitengine, servers', 'appdimens-go', 'go get github.com/bodenberg/appdimens-go@latest', 'appdimens-any-platform', 'd.Sdp(16)'),
+  p('harmonyos', 'HarmonyOS, ArkTS and ArkUI', 'appdimens-harmonyos', 'ohpm install appdimens', 'appdimens-any-platform', 'sdp(16)', 'appdimens'),
   p('games', 'Games: Unity, Unreal, Godot, C and C++, .NET, Android', 'appdimens-games', 'Unity UPM · UE5 plugin · Godot addon', 'appdimens-games', 'AppDimens.sdp(16)'),
 ];
 
